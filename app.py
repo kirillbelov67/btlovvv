@@ -1,5 +1,5 @@
 from flask import Flask 
-from flask import render_template
+from flask import render_template,request
 import sqlite3
 
 app = Flask(__name__)
@@ -10,6 +10,10 @@ cursor = connection.cursor()
 
 def productDB():
     listDB=cursor.execute('SELECT * FROM product')
+    return listDB.fetchall()
+
+def productDB(id):
+    listDB=cursor.execute('SELECT * FROM product where id='+id)
     return listDB.fetchall()
 
 @app.route('/')
@@ -34,12 +38,22 @@ def womenclothing():
      shop = productDB()
      return render_template("womenclothing.html",shop=shop)
 
+@app.route('/proba')
+def proba():
+     shop = productDB()
+     return render_template("proba.html",shop=shop)
+
 
 @app.route('/childrenclothing') #детская одежда
 def childrenclothing():
      shop = productDB()
      return render_template("childrenclothing.html", shop=shop)
 
+@app.route("/cart/<id>") #корзина
+def cart(id):
+     shop = product_oneDB(id)
+     print
+     return render_template("cart.html", shop=shop)
 
 @app.route('/shops' ) 
 def shops():
